@@ -1,26 +1,21 @@
 @extends('layouts.app')
-@section('title', 'Login')
+@section('title', 'Dashboard')
 @section('content')
-<div class="row justify-content-center mt-5">
-    <div class="col-md-4">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h4 class="mb-3">Login</h4>
-                <form method="POST" action="/login">
-                    @csrf
-                    <div class="mb-3">
-                        <label class="form-label">Email</label>
-                        <input type="email" name="email" value="{{ old('email') }}" class="form-control" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Password</label>
-                        <input type="password" name="password" class="form-control" required>
-                    </div>
-                    @error('email') <div class="alert alert-danger py-2">{{ $message }}</div> @enderror
-                    <button class="btn btn-primary w-100">Masuk</button>
-                </form>
-            </div>
-        </div>
-    </div>
+<h3>Selamat datang, {{ $user->name }}</h3>
+<p class="text-muted">Anda login sebagai <strong>{{ $user->role }}</strong>.</p>
+
+<div class="list-group">
+    @if (in_array($user->role, ['admin', 'petugas']))
+        <span class="list-group-item">Cari peminjaman (menyusul di 4.3)</span>
+        <span class="list-group-item">Transaksi peminjaman (menyusul di 4.4)</span>
+        <span class="list-group-item">Laporan (menyusul di 4.5)</span>
+    @endif
+    @if ($user->role === 'admin')
+        <a href="{{ route('buku.index') }}" class="list-group-item list-group-item-action">Kelola Buku</a>
+        <a href="{{ route('pengguna.index') }}" class="list-group-item list-group-item-action">Kelola Pengguna</a>
+    @endif
+    @if ($user->role === 'anggota')
+        <span class="list-group-item">Katalog buku dan riwayat pinjam saya (menyusul)</span>
+    @endif
 </div>
 @endsection
