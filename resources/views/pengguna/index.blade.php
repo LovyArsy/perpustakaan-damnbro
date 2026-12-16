@@ -1,40 +1,53 @@
 @extends('layouts.app')
-@section('title', $buku->exists ? 'Edit Buku' : 'Tambah Buku')
+@section('title', 'Data Pengguna')
 @section('content')
-<h3>{{ $buku->exists ? 'Edit Buku' : 'Tambah Buku' }}</h3>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Data Pengguna</h3>
+    <a href="{{ route('pengguna.create') }}" class="btn btn-primary">+ Tambah Pengguna</a>
+</div>
 
-@if ($errors->any())
-    <div class="alert alert-danger"><ul class="mb-0">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
-@endif
-
-<form method="POST" action="{{ $buku->exists ? route('buku.update', $buku) : route('buku.store') }}" class="card card-body">
-    @csrf
-    @if ($buku->exists) @method('PUT') @endif
-
-    <div class="mb-2"><label class="form-label">ISBN</label>
-        <input name="isbn" value="{{ old('isbn', $buku->isbn) }}" class="form-control" @readonly($buku->exists)></div>
-    <div class="mb-2"><label class="form-label">Judul</label>
-        <input name="judul" value="{{ old('judul', $buku->judul) }}" class="form-control"></div>
-    <div class="row">
-        <div class="col mb-2"><label class="form-label">Tahun Terbit</label>
-            <input type="number" name="tahun_terbit" value="{{ old('tahun_terbit', $buku->tahun_terbit) }}" class="form-control"></div>
-        <div class="col mb-2"><label class="form-label">Jumlah Halaman</label>
-            <input type="number" name="jumlah_halaman" value="{{ old('jumlah_halaman', $buku->jumlah_halaman) }}" class="form-control"></div>
+<form class="row g-2 mb-3">
+    <div class="col-md-5"><input name="cari" value="{{ request('cari') }}" class="form-control" placeholder="Cari nama atau ID"></div>
+    <div class="col-md-2">
+        <select name="jenis" class="form-select">
+            <option value="">Semua jenis</option>
+            @foreach (['Mahasiswa', 'Dosen', 'Umum'] as $j)<option @selected(request('jenis') === $j)>{{ $j }}</option>@endforeach
+        </select>
     </div>
-    <div class="row">
-        <div class="col mb-2"><label class="form-label">Format</label>
-            <select name="format_buku" class="form-select">
-                @foreach (['Cetak', 'E-Book', 'Audiobook'] as $f)
-                    <option @selected(old('format_buku', $buku->format_buku) === $f)>{{ $f }}</option>
-                @endforeach
-            </select></div>
-        <div class="col mb-2"><label class="form-label">Durasi Akses Digital</label>
-            <input name="durasi_akses_digital" value="{{ old('durasi_akses_digital', $buku->durasi_akses_digital) }}"
-                   class="form-control" placeholder="Kosongkan jika Cetak"></div>
+    <div class="col-md-2">
+        <select name="status" class="form-select">
+            <option value="">Semua status</option>
+            @foreach (['Aktif', 'Nonaktif', 'Diblokir'] as $s)<option @selected(request('status') === $s)>{{ $s }}</option>@endforeach
+        </select>
     </div>
-    <div class="mt-2">
-        <button class="btn btn-primary">Simpan</button>
-        <a href="{{ route('buku.index') }}" class="btn btn-secondary">Batal</a>
-    </div>
+    <div class="col-md-3"><button class="btn btn-secondary w-100">Cari</button></div>
 </form>
+
+<table class="table table-sm table-striped bg-white">
+    <thead><tr><th>ID</th><th>Nama</th><th>Email</th><th>Telepon</th><th>Jenis</th><th>Status</th><th>Denda</th><th></th></tr></thead>
+    <tbody>
+    @forelse ($pengguna as $p)
+        <tr>
+            <td>{{ $p->id_pengguna }}</td>
+            <td>{{ $p->nama_lengkap }}</td>
+            <td>{{ $p->email }}</td>
+            <td>{{ $p->no_telepon }}</td>
+            <td>{{ $p->jenis_pengguna }}</td>
+            <td>{{ $p->status_akun }}</td>
+            <td>Rp{{ number_format($p->denda, 0, ',', '.') }}</td>
+            <td class="text-end">
+                <a href="{{ route('pengguna.edit', $p) }}" class="btn btn-sm btn-warning">Edit</a>
+                <form method="POST" action="{{ route('pengguna.destroy', $p) }}" class="d-inline"
+                      onsubmit="return confirm('Hapus pengguna ini?')">
+                    @csrf @method('DELETE')
+                    <button class="btn btn-sm btn-danger">Hapus</button>
+                </form>
+            </td>
+        </tr>
+    @empty
+        <tr><td colspan="8" class="text-center text-muted">Tidak ada data.</td></tr>
+    @endforelse
+    </tbody>
+</table>
+{{ $pengguna->links('pagination::simple-bootstrap-5') }}
 @endsection
