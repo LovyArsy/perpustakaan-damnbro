@@ -7,7 +7,7 @@
 <div class="list-group">
     @if (in_array($user->role, ['admin', 'petugas']))
         <a href="{{ route('peminjaman.index') }}" class="list-group-item list-group-item-action">Cari Peminjaman</a>
-        <span class="list-group-item">Transaksi peminjaman (menyusul di 4.4)</span>
+        <a href="{{ route('peminjaman.create') }}" class="list-group-item list-group-item-action">Peminjaman Baru</a>
         <span class="list-group-item">Laporan (menyusul di 4.5)</span>
     @endif
     @if ($user->role === 'admin')

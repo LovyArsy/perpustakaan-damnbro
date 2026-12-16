@@ -149,6 +149,9 @@ class PeminjamanSeeder extends Seeder
             SET p.denda = x.total
         ");
 
+        DB::table('nomor_urut')->updateOrInsert(['nama' => 'peminjaman'], ['nilai' => $no]);
+        DB::table('nomor_urut')->updateOrInsert(['nama' => 'detail'], ['nilai' => $noDetail]);
+
         $this->command->info("peminjaman: {$no} baris, peminjaman_detail: {$noDetail} baris, "
             . round(microtime(true) - $mulai, 2) . ' detik');
     }

@@ -18,6 +18,11 @@
     </div>
 </div>
 
+@if ($peminjaman->tanggal_kembali === null)
+<form method="POST" action="{{ route('peminjaman.kembali', $peminjaman) }}"
+      onsubmit="return confirm('Proses pengembalian semua buku?')">
+    @csrf
+@endif
 <table class="table table-sm bg-white">
     <thead><tr><th>Kode Eksemplar</th><th>Judul</th><th>Kondisi Pinjam</th><th>Kondisi Kembali</th></tr></thead>
     <tbody>
@@ -26,10 +31,24 @@
             <td>{{ $d->kode_eksemplar }}</td>
             <td>{{ $d->eksemplar->buku->judul }}</td>
             <td>{{ $d->kondisi_saat_pinjam }}</td>
-            <td>{{ $d->kondisi_saat_kembali ?? '-' }}</td>
+            <td>
+                @if ($peminjaman->tanggal_kembali === null)
+                    <select name="kondisi[{{ $d->kode_eksemplar }}]" class="form-select form-select-sm">
+                        @foreach (['Baik', 'Cukup', 'Rusak Ringan', 'Rusak Berat'] as $k)
+                            <option @selected($d->kondisi_saat_pinjam === $k)>{{ $k }}</option>
+                        @endforeach
+                    </select>
+                @else
+                    {{ $d->kondisi_saat_kembali }}
+                @endif
+            </td>
         </tr>
     @endforeach
     </tbody>
 </table>
-<a href="{{ url()->previous() }}" class="btn btn-secondary">Kembali</a>
+@if ($peminjaman->tanggal_kembali === null)
+    <button class="btn btn-success">Proses Pengembalian</button>
+</form>
+@endif
+<a href="{{ route('peminjaman.index') }}" class="btn btn-secondary mt-2">Kembali ke daftar</a>
 @endsection
