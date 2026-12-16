@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BukuController;
 use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\PeminjamanController;
+use App\Http\Controllers\LaporanController;
 
 Route::get('/', fn () => redirect('/dashboard'));
 
@@ -31,3 +32,5 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
     Route::post('/peminjaman/{peminjaman}/kembali', [PeminjamanController::class, 'kembali'])->name('peminjaman.kembali');
     Route::get('/peminjaman/{peminjaman}', [PeminjamanController::class, 'show'])->name('peminjaman.show');
 });
+
+Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');

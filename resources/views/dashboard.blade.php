@@ -8,7 +8,7 @@
     @if (in_array($user->role, ['admin', 'petugas']))
         <a href="{{ route('peminjaman.index') }}" class="list-group-item list-group-item-action">Cari Peminjaman</a>
         <a href="{{ route('peminjaman.create') }}" class="list-group-item list-group-item-action">Peminjaman Baru</a>
-        <span class="list-group-item">Laporan (menyusul di 4.5)</span>
+        <a href="{{ route('laporan.index') }}" class="list-group-item list-group-item-action">Laporan</a>
     @endif
     @if ($user->role === 'admin')
         <a href="{{ route('buku.index') }}" class="list-group-item list-group-item-action">Kelola Buku</a>
