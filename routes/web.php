@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BukuController;
 use App\Http\Controllers\PenggunaController;
+use App\Http\Controllers\PeminjamanController;
 
 Route::get('/', fn () => redirect('/dashboard'));
 
@@ -21,4 +22,9 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('buku', BukuController::class)->except('show');
     Route::resource('pengguna', PenggunaController::class)->except('show');
+});
+
+Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
+    Route::get('/peminjaman', [PeminjamanController::class, 'index'])->name('peminjaman.index');
+    Route::get('/peminjaman/{peminjaman}', [PeminjamanController::class, 'show'])->name('peminjaman.show');
 });
