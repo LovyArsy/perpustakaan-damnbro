@@ -7,6 +7,7 @@ use App\Http\Controllers\BukuController;
 use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\CekUjiController;
 
 Route::get('/', fn () => redirect('/dashboard'));
 
@@ -34,3 +35,7 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
 });
 
 Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+
+
+Route::get('/cek-uji', [CekUjiController::class, 'index'])->name('cek-uji.index');
+Route::post('/cek-uji/kembalikan', [CekUjiController::class, 'kembalikanSemua'])->name('cek-uji.kembalikan');
