@@ -8,6 +8,7 @@ use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\CekUjiController;
+use App\Http\Controllers\AnggotaController;
 
 Route::get('/', fn () => redirect('/dashboard'));
 
@@ -39,3 +40,9 @@ Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index
 
 Route::get('/cek-uji', [CekUjiController::class, 'index'])->name('cek-uji.index');
 Route::post('/cek-uji/kembalikan', [CekUjiController::class, 'kembalikanSemua'])->name('cek-uji.kembalikan');
+
+Route::middleware(['auth', 'role:anggota'])->name('anggota.')->group(function () {
+    Route::get('/katalog', [AnggotaController::class, 'katalog'])->name('katalog');
+    Route::get('/riwayat-saya', [AnggotaController::class, 'riwayat'])->name('riwayat');
+    Route::get('/profil-saya', [AnggotaController::class, 'profil'])->name('profil');
+});

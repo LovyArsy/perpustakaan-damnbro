@@ -63,6 +63,21 @@
                 </a>
             @endif
 
+            @if ($u->role === 'anggota')
+                <div class="sidebar-section">Perpustakaan</div>
+                <a href="{{ route('anggota.katalog') }}" class="sidebar-link {{ request()->routeIs('anggota.katalog') ? 'active' : '' }}">
+                    <i class="bi bi-search"></i> Katalog Buku
+                </a>
+                <a href="{{ route('anggota.riwayat') }}" class="sidebar-link {{ request()->routeIs('anggota.riwayat') ? 'active' : '' }}">
+                    <i class="bi bi-clock-history"></i> Riwayat Pinjam
+                </a>
+
+                <div class="sidebar-section">Akun</div>
+                <a href="{{ route('anggota.profil') }}" class="sidebar-link {{ request()->routeIs('anggota.profil') ? 'active' : '' }}">
+                    <i class="bi bi-person-circle"></i> Profil &amp; Denda
+                </a>
+            @endif
+
             @if ($u->role === 'admin')
                 <div class="sidebar-section">Master Data</div>
                 <a href="{{ route('buku.index') }}" class="sidebar-link {{ request()->routeIs('buku.*') ? 'active' : '' }}">
