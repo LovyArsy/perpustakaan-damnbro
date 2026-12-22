@@ -22,3 +22,9 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+
+# JMeter
+jmeter/hasil/*.jtl
+jmeter/jmeter.log
+jmeter.log
