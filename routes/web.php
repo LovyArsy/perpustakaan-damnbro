@@ -9,6 +9,7 @@ use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\CekUjiController;
 use App\Http\Controllers\AnggotaController;
+use App\Http\Controllers\DemoSqliController;
 
 Route::get('/', fn () => redirect('/dashboard'));
 
@@ -46,3 +47,6 @@ Route::middleware(['auth', 'role:anggota'])->name('anggota.')->group(function ()
     Route::get('/riwayat-saya', [AnggotaController::class, 'riwayat'])->name('riwayat');
     Route::get('/profil-saya', [AnggotaController::class, 'profil'])->name('profil');
 });
+
+Route::get('/demo/sqli-rentan', [DemoSqliController::class, 'rentan']);
+Route::get('/demo/sqli-aman', [DemoSqliController::class, 'aman']);
